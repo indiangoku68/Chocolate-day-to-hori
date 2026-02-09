@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day Hori ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #3b1f14, #7a3e2b);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+    }
+
+    .screen {
+        text-align: center;
+        background: rgba(0,0,0,0.35);
+        padding: 45px;
+        border-radius: 30px;
+        box-shadow: 0 0 40px rgba(255, 182, 193, 0.9);
+        max-width: 750px;
+    }
+
+    h1 {
+        font-size: 3.2em;
+        margin-bottom: 10px;
+        color: #ffb6c1;
+        text-shadow: 2px 2px #000;
+    }
+
+    .name {
+        font-size: 1.8em;
+        color: #ffe4c4;
+        margin-bottom: 20px;
+    }
+
+    .nutella {
+        font-size: 1.6em;
+        margin: 25px 0;
+        color: #ffd1dc;
+        font-style: italic;
+    }
+
+    .message {
+        font-size: 1.3em;
+        margin: 20px 0;
+        line-height: 1.7;
+    }
+
+    button {
+        background: #ff69b4;
+        border: none;
+        padding: 15px 35px;
+        border-radius: 40px;
+        font-size: 1.2em;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.25s ease;
+    }
+
+    button:hover {
+        transform: scale(1.15);
+        background: #ff1493;
+    }
+
+    .chocolate {
+        position: absolute;
+        font-size: 2.2em;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-120px); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .final {
+        font-size: 1.9em;
+        color: #ffd1dc;
+        margin-top: 25px;
+        text-shadow: 1px 1px #000;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <h1>Happy Chocolate Day 🍫❤️</h1>
+    <div class="name">My Sweet Hori 💖</div>
+
+    <div class="nutella">
+        “guess what i think nutella tastes better with you”
+    </div>
+
+    <div class="message" id="message">
+        Hori, chocolates melt when they feel warmth…<br>
+        just like my heart every time you smile 🥰<br><br>
+        Today I wanted to gift you chocolate,<br>
+        but then I realized…<br>
+        you *are* the chocolate 🍫✨
+    </div>
+
+    <button onclick="giveChocolate()">Give Hori Chocolate 🍫</button>
+    <button onclick="nextMessage()">Tell Hori Something Sweet 💕</button>
+
+    <div class="final hidden" id="finalMessage">
+        Hori…<br><br>
+        If love had a flavor,<br>
+        it would be you ❤️<br><br>
+        Smooth like melted chocolate,<br>
+        sweet like Nutella,<br>
+        and addictive in the best way 😘
+    </div>
+</div>
+
+<script>
+    let messages = [
+        "Hori, you are smoother than melted chocolate 😍",
+        "Sweeter than my favorite dessert 🍰",
+        "I crave you more than chocolate… and that says a lot 😘",
+        "Every day with you feels like Chocolate Day 💖"
+    ];
+
+    let index = 0;
+
+    function nextMessage() {
+        if (index < messages.length) {
+            document.getElementById("message").innerHTML = messages[index];
+            index++;
+        } else {
+            document.getElementById("finalMessage").classList.remove("hidden");
+        }
+    }
+
+    function giveChocolate() {
+        for (let i = 0; i < 12; i++) {
+            let choco = document.createElement("div");
+            choco.innerHTML = "🍫";
+            choco.className = "chocolate";
+            choco.style.left = Math.random() * window.innerWidth + "px";
+            choco.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(choco);
+
+            setTimeout(() => {
+                choco.remove();
+            }, 5000);
+        }
+    }
+</script>
+
+</body>
+</html>
+
